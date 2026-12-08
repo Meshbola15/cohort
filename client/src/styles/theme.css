@@ -1,0 +1,201 @@
+/* Cohort design tokens — Tailwind CSS v4.
+   Import after `@import "tailwindcss";` in src/index.css.
+   Every value here is taken from the approved design (reference/Main.dc.html). */
+
+/* Load the font in index.html <head> (not here, so CSS @import order stays valid):
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet"> */
+
+@theme {
+  /* ---------- Type ---------- */
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---------- Surfaces & lines ---------- */
+  --color-page: #F8FAFB;          /* app background */
+  --color-surface: #FFFFFF;       /* cards, sidebar, top bar */
+  --color-inset: #F8F9FC;         /* inset panel headers, table header row */
+  --color-tile: #F6F8FB;          /* timer tiles, nav hover */
+  --color-hover: #FAFBFD;         /* table / list row hover */
+  --color-line: #EEF1F4;          /* card borders, section dividers */
+  --color-line-control: #E8EBF0;  /* buttons, inputs, dropdowns */
+  --color-line-row: #F1F3F6;      /* dividers between rows */
+  --color-track: #EDF1F6;         /* progress bar track */
+
+  /* ---------- Text ---------- */
+  --color-ink: #101828;           /* primary text */
+  --color-ink-2: #4E566A;         /* nav items, secondary controls */
+  --color-muted: #687083;         /* labels, subtitles (4.9:1 on white) */
+  --color-faint: #8A93A6;         /* icons only, never text */
+
+  /* ---------- Accent (actions, selection, "now") ---------- */
+  --color-accent: #307FF2;
+  --color-accent-hover: #1F6BDB;
+  --color-accent-tint: #F1F7FE;   /* active nav, selected row, today column */
+  --color-accent-soft: #EDF3FD;   /* on-target heat cells */
+  --color-accent-today: #DCE7FB;  /* on-target heat cells inside today column */
+  --color-accent-ring: #CFE0FC;   /* selected department row ring, filter chip border */
+  --color-accent-focus: #EAF2FE;  /* search focus halo */
+  --color-accent-ink: #1D5FC4;    /* text on accent tint */
+  --color-accent-fg: #307FF2;     /* accent used as text or icon colour (links, "Today") */
+  --color-accent-fg-hover: #1F6BDB;
+  --color-sky: #99BDF8;           /* "on time" bar segment */
+
+  /* ---------- Status ---------- */
+  --color-bad-bg: #FDE8E9;
+  --color-bad-fg: #B42E3A;
+  --color-bad-soft: #FEF4F4;      /* "Why flagged" strip */
+  --color-bad-bar: #F2A3A8;       /* "late" bar segment */
+  --color-ok-bg: #E5F6EC;
+  --color-ok-fg: #18723F;
+  --color-ok-dot: #22A05A;
+  --color-warn-dot: #E0A800;      /* "on a break" dot */
+  --color-neu-bg: #F1F3F6;
+  --color-neu-fg: #4A5263;
+  --color-gap: #DDE2E9;           /* "not in yet" bar segment, outline chips */
+  --color-bad-ink: #7A2229;       /* text on the "Why flagged" strip */
+  --color-done-bg: #F3FBF6;       /* "Reminder sent" / "Request sent" */
+  --color-done-line: #CDEBD8;
+
+  /* ---------- Interaction surfaces (from reference/Main.dc.html) ---------- */
+  --color-seg-track: #F3F5F8;     /* segmented tabs track */
+  --color-selected: #F5F9FF;      /* selected table row, selected payroll month */
+  --color-accent-tint-hover: #E6F0FE; /* filter chip hover */
+  --color-placeholder: #7A8295;   /* search placeholder */
+  --color-disabled-fg: #A0A7B5;   /* disabled pager buttons */
+  --color-disabled-bg: #FBFCFD;
+  --color-backdrop: rgba(16, 24, 40, 0.32); /* mobile drawer overlay */
+
+  /* ---------- Categories (departments, employment types, payroll parts) ---------- */
+  --color-cat-blue: #307FF2;      /* Engineering · Full-time · Salaries */
+  --color-cat-cyan: #7DD3EC;      /* Design */
+  --color-cat-green: #8BE1AB;     /* Product · Contract · Bonuses */
+  --color-cat-yellow: #F7D66F;    /* Marketing · Part-time · Taxes */
+  --color-cat-lavender: #B9A4F4;  /* Operations · Interns */
+  --color-cat-slate: #A3B1C6;     /* People & Finance */
+
+  /* ---------- Radii ---------- */
+  --radius-card: 20px;
+  --radius-inset: 16px;           /* inset panels, timer box, payroll box, chart */
+  --radius-tile: 14px;            /* timer digit tiles */
+  --radius-control: 10px;         /* 40px buttons, inputs, nav items, heat cells */
+  --radius-control-sm: 9px;       /* 36px / 34px buttons */
+  --radius-chip: 7px;
+  --radius-stripe: 3px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-control: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-seg: 0 1px 2px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(16, 24, 40, 0.03);
+  --shadow-mark: 0 4px 12px rgba(48, 127, 242, 0.28);
+  --shadow-menu: 0 12px 32px rgba(16, 24, 40, 0.12);   /* popovers, floating preview cards */
+
+  /* ---------- Breakpoints used by the layout ---------- */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;        /* below: sidebar becomes a drawer */
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  --breakpoint-3xl: 1920px;
+  --breakpoint-tablet: 860px;     /* below: single column, tighter page padding */
+  --breakpoint-laptop: 1280px;    /* below: top row becomes 2 columns */
+}
+
+/* Dark mode: the same tokens with dark values. Set by adding .dark to <html>.
+   Unlayered, so it wins over the @theme defaults. Category colours stay the same; they read well on both. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Avatar tints (same order as AVATAR_TINTS in data.ts). Plain variables, not @theme:
+   the names are built at runtime, so Tailwind would otherwise drop them from the build. */
+:root {
+  color-scheme: light;
+  --color-avatar-0-bg: #E1E9FB;  --color-avatar-0-fg: #1D5FC4;
+  --color-avatar-1-bg: #DDF4FA;  --color-avatar-1-fg: #13708A;
+  --color-avatar-2-bg: #E2F7EA;  --color-avatar-2-fg: #1B7442;
+  --color-avatar-3-bg: #FDF3D3;  --color-avatar-3-fg: #7E600A;
+  --color-avatar-4-bg: #EDE7FD;  --color-avatar-4-fg: #5B45B0;
+  --color-avatar-5-bg: #E9EDF3;  --color-avatar-5-fg: #465166;
+}
+:root.dark {
+  color-scheme: dark;
+
+  --color-page: #0E1218;
+  --color-surface: #151A22;
+  --color-inset: #1A1F28;
+  --color-tile: #1C222B;
+  --color-hover: #1A2029;
+  --color-line: #252C37;
+  --color-line-control: #2F3743;
+  --color-line-row: #20262F;
+  --color-track: #2A323E;
+
+  --color-ink: #E8ECF2;
+  --color-ink-2: #B9C1CE;
+  --color-muted: #8F98A9;          /* 5.6:1 on surface */
+  --color-faint: #7E879A;           /* tab counts: 4.7:1 */
+
+  --color-accent: #2C6FD9;          /* fills: white text 4.8:1 */
+  --color-accent-hover: #3477DE;
+  --color-accent-fg: #6FA8F9;       /* text on dark surfaces: 6.9:1 */
+  --color-accent-fg-hover: #9CC2FB;
+  --color-accent-tint: #172338;
+  --color-accent-soft: #1C2B44;
+  --color-accent-today: #253B5E;
+  --color-accent-ring: #2D4C7B;
+  --color-accent-focus: #1D3150;
+  --color-accent-ink: #9CC2FB;
+  --color-sky: #5E90DA;
+
+  --color-bad-bg: #3B1E24;
+  --color-bad-fg: #FF9EA6;
+  --color-bad-soft: #2A191D;
+  --color-bad-bar: #C45560;
+  --color-bad-ink: #F6BCC1;
+  --color-ok-bg: #16311F;
+  --color-ok-fg: #82DCA4;
+  --color-ok-dot: #36C470;
+  --color-warn-dot: #E8B31A;
+  --color-neu-bg: #232A35;
+  --color-neu-fg: #B9C1CE;
+  --color-gap: #3B4452;
+  --color-done-bg: #152A1E;
+  --color-done-line: #25503A;
+
+  --color-seg-track: #10151C;
+  --color-selected: #18253A;
+  --color-accent-tint-hover: #1E3049;
+  --color-placeholder: #7D8698;
+  --color-disabled-fg: #5F6878;
+  --color-disabled-bg: #181D25;
+  --color-backdrop: rgba(0, 0, 0, 0.6);
+
+  --color-avatar-0-bg: #1C2D4B;  --color-avatar-0-fg: #9CC2FB;
+  --color-avatar-1-bg: #143641;  --color-avatar-1-fg: #82D6EE;
+  --color-avatar-2-bg: #173524;  --color-avatar-2-fg: #8FE2AE;
+  --color-avatar-3-bg: #3A3016;  --color-avatar-3-fg: #F2D46F;
+  --color-avatar-4-bg: #2A2448;  --color-avatar-4-fg: #C6B6F8;
+  --color-avatar-5-bg: #262D38;  --color-avatar-5-fg: #B9C1CE;
+
+  --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --shadow-mark: 0 4px 12px rgba(44, 111, 217, 0.35);
+  --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* Base (in the base layer so utilities can override it) */
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+    background: var(--color-page);
+  }
+  button, input { font: inherit; color: inherit; letter-spacing: inherit; }
+  a { color: var(--color-accent-fg); text-decoration: none; }
+  a:hover { color: var(--color-accent-fg-hover); }
+  button:not(:disabled) { cursor: pointer; }
+  :where(button, a, input):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .tnum { font-variant-numeric: tabular-nums; }
+}

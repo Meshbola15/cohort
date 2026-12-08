@@ -1,0 +1,227 @@
+{
+  "mode": "Built-in image_gen",
+  "portraits": [
+    {
+      "name": "Kemi Adebayo",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort, a modern HR workspace. Create ONE photographic head-and-shoulders portrait of a fictional adult woman in her early 30s, dark skin, dark braided hair pulled back, wearing a simple muted blue blouse. Friendly relaxed smile, direct eye contact. Soft daylight, pale warm gray studio background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular cropping, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-475149e7-605c-4cdd-a7f9-084a113b84a6.png",
+      "file": "kemi-adebayo.jpg"
+    },
+    {
+      "name": "Tobi Akande",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 27, dark skin, short twists, cream knit shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-4c0fbd45-b56c-434c-baed-9295d4037899.png",
+      "file": "tobi-akande.jpg"
+    },
+    {
+      "name": "Jonas Weber",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 29, fair skin, wavy sandy hair, round glasses, charcoal tee. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-b014cf1d-e50c-45d2-96c3-75b8c8e565e9.png",
+      "file": "jonas-weber.jpg"
+    },
+    {
+      "name": "Rafael Duarte",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 35, olive skin, short curly dark hair, light beard, navy polo. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-1826bcc1-5a5d-4e8f-9ad4-5e93b5818a47.png",
+      "file": "rafael-duarte.jpg"
+    },
+    {
+      "name": "Samuel Osei",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 42, dark skin, shaved head, short beard, pale blue shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-261dd6e3-837d-40c3-b44b-df998d28d1a8.png",
+      "file": "samuel-osei.jpg"
+    },
+    {
+      "name": "Lea Schmidt",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 28, fair skin, straight blonde bob, sage blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-d1bdfd4e-4a17-45ec-8a7a-b14c2fdd1e6b.png",
+      "file": "lea-schmidt.jpg"
+    },
+    {
+      "name": "Felix Wagner",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 34, fair skin, short auburn hair, trimmed beard, forest green shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-44e332fc-0169-4805-936c-69cf678ca489.png",
+      "file": "felix-wagner.jpg"
+    },
+    {
+      "name": "Lukas Brandt",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 43, fair skin, brown hair with gray temples, blue button down. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-c29df52f-ae15-4acf-b687-e8215ad7ac3b.png",
+      "file": "lukas-brandt.jpg"
+    },
+    {
+      "name": "Priya Nair",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 38, brown skin, dark hair loosely tied back, burgundy blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-1c6c7249-649e-4594-aea9-fc3c4b0008e7.png",
+      "file": "priya-nair.jpg"
+    },
+    {
+      "name": "Nora Haddad",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 31, olive skin, shoulder length dark waves, navy blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-182970a5-9174-4ebf-b75d-c26dd54e461c.png",
+      "file": "nora-haddad.jpg"
+    },
+    {
+      "name": "Marta Lindqvist",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 44, fair skin, chin length light brown hair, fine glasses, navy top. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-6b54a6e4-527d-485b-89fe-ed3d38795a57.png",
+      "file": "marta-lindqvist.jpg"
+    },
+    {
+      "name": "Amara Okafor",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 36, dark skin, short natural curls, cream blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-6935967b-a7dc-44ad-823d-faf8cca8d4f1.png",
+      "file": "amara-okafor.jpg"
+    },
+    {
+      "name": "Noah Fischer",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 28, fair skin, short brown hair, rust polo. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-eae1725a-2066-44a8-8a76-02bdddbfd45e.png",
+      "file": "noah-fischer.jpg"
+    },
+    {
+      "name": "Ben Carter",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 23, medium brown skin, short curly hair, casual blue tee. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-51e7c0e2-dbf1-4462-beb8-850e3c6b15db.png",
+      "file": "ben-carter.jpg"
+    },
+    {
+      "name": "Chidi Nwosu",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 31, dark skin, close cropped curls, black glasses, gray shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-bd83610a-c976-4553-8dc4-d665111bfe2d.png",
+      "file": "chidi-nwosu.jpg"
+    },
+    {
+      "name": "Clara Jensen",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 34, fair skin, shoulder length blonde waves, pale blue shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-14a92246-6689-45c7-acad-92d31d2a75ab.png",
+      "file": "clara-jensen.jpg"
+    },
+    {
+      "name": "Sofia Marin",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 39, olive skin, dark chin length bob, black blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-ea4b9daa-b98f-42db-b248-4cf0caeb7512.png",
+      "file": "sofia-marin.jpg"
+    },
+    {
+      "name": "Elif Kaya",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 29, olive skin, long dark brown hair, muted green blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-5312116a-0764-497b-b0f9-8dfd536d6141.png",
+      "file": "elif-kaya.jpg"
+    },
+    {
+      "name": "Grace Mensah",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 40, dark skin, braided updo, navy blazer. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-037e12d2-cd1a-4ebe-82e1-8d102f92d72b.png",
+      "file": "grace-mensah.jpg"
+    },
+    {
+      "name": "Funmi Balogun",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 27, dark skin, long twists, terracotta top. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-8a9c0d4f-5c40-40c5-9bcc-c4c13f50dc4e.png",
+      "file": "funmi-balogun.jpg"
+    },
+    {
+      "name": "Ada Eze",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 23, dark skin, natural afro, lilac shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-f2506dae-2077-4a77-8727-5bb5077ebfe0.png",
+      "file": "ada-eze.jpg"
+    },
+    {
+      "name": "Ines Moreau",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 32, medium skin, dark curly bob, striped blue shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-a0bf1800-aead-4793-92f4-2f92f35f2578.png",
+      "file": "ines-moreau.jpg"
+    },
+    {
+      "name": "Sarah Lindgren",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 38, fair skin, blonde shoulder length hair, cream blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-48a5925a-60d5-45ab-a2e5-9ff799172a16.png",
+      "file": "sarah-lindgren.jpg"
+    },
+    {
+      "name": "Mateo Rossi",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 35, olive skin, wavy dark hair, stubble, cream shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-6546886e-a1b1-4302-9888-aa2174234964.png",
+      "file": "mateo-rossi.jpg"
+    },
+    {
+      "name": "Marco Bianchi",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 42, olive skin, salt and pepper curls, navy shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-2844ce21-cc01-4ca7-87c1-4289712be051.png",
+      "file": "marco-bianchi.jpg"
+    },
+    {
+      "name": "Daniel Achterberg",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 45, fair skin, short brown hair, glasses, blue blazer. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-0ec63c0f-36ce-4b34-8c61-e92cf0b07039.png",
+      "file": "daniel-achterberg.jpg"
+    },
+    {
+      "name": "Yusuf Bello",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 33, dark skin, very short hair, neat beard, cream shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-122180ea-7208-42a4-a8be-df1fcf882033.png",
+      "file": "yusuf-bello.jpg"
+    },
+    {
+      "name": "Henrik Olsen",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 41, fair skin, short blonde hair, light beard, slate shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-90bda1aa-1838-4784-b688-b3a57861d9eb.png",
+      "file": "henrik-olsen.jpg"
+    },
+    {
+      "name": "Lena Fischer",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 35, fair skin, brown shoulder length hair, sage shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-32f34993-8bb1-4ed6-9fd8-765cb2cb25e1.png",
+      "file": "lena-fischer.jpg"
+    },
+    {
+      "name": "Zainab Musa",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 30, dark skin, soft taupe hijab, sage blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-631c3f49-cbde-4949-971d-16805f727902.png",
+      "file": "zainab-musa.jpg"
+    },
+    {
+      "name": "Adaeze Obi",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 39, dark skin, shoulder length natural curls, burgundy blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-d2f5b4a9-34fe-4984-95a8-eea21d6fbd0c.png",
+      "file": "adaeze-obi.jpg"
+    },
+    {
+      "name": "Hannah Keller",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 31, fair skin, copper shoulder length hair, navy tee. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-1a8b9099-ac12-438e-a3ba-a5ec67c74fab.png",
+      "file": "hannah-keller.jpg"
+    },
+    {
+      "name": "Lars Petersen",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 30, fair skin, sandy hair, short beard, gray tee. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-c8aa1f50-7ee5-47dd-94bd-c8eec2cd4dab.png",
+      "file": "lars-petersen.jpg"
+    },
+    {
+      "name": "Kwame Asante",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 38, dark skin, short curls, glasses, pale blue shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-61d415b2-25b9-4038-8188-a6eb8759066e.png",
+      "file": "kwame-asante.jpg"
+    },
+    {
+      "name": "Viktor Hale",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 57, fair skin, silver hair, charcoal blazer. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-d16e8b9e-b8f6-43ea-b474-0ec24a4ad6eb.png",
+      "file": "viktor-hale.jpg"
+    },
+    {
+      "name": "Mei Tanaka",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult woman, 36, light skin, straight black bob, navy blouse. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-d53f830d-3613-40c0-bddb-23c50fca6fbd.png",
+      "file": "mei-tanaka.jpg"
+    },
+    {
+      "name": "Omar Haddad",
+      "prompt": "Use case: photorealistic-natural. Asset type: square profile avatar for Cohort HR workspace. ONE photographic head-and-shoulders portrait of a fictional adult man, 40, olive skin, short dark hair, trimmed beard, green shirt. Friendly relaxed expression, direct eye contact. Soft daylight, pale warm gray background, authentic skin texture, professional casual clothing. Center face, whole hair visible, generous margin for circular crop, face fills 55 percent of square. No text, logos, watermark, border or collage.",
+      "source": "/Users/meshbola/.codex/generated_images/01a255a1-bea6-74e3-8b7f-bc00fdf56d23/exec-515129e0-d7c7-4d41-b739-59017734791e.png",
+      "file": "omar-haddad.jpg"
+    }
+  ]
+}
