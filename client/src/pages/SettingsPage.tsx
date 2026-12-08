@@ -75,10 +75,10 @@ function Panel({ id, title, subtitle, children }: { id: string; title: string; s
 function ProfileForm() {
   const f = useForm(PROFILE)
   return (
-    <Panel id="h-profile" title="Profile" subtitle="How you appear to people across Cohort.">
+    <Panel id="h-profile" title="Profile" subtitle="How you appear to people across Avenor.">
       <form onSubmit={f.save}>
         <div className="mt-6 flex items-center gap-4">
-          <Avatar name={f.value.name || PROFILE.name} size={44} />
+          <Avatar name={f.value.name || PROFILE.name} imageName={PROFILE.name} size={44} />
           <Button size="sm">Upload photo</Button>
         </div>
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -114,7 +114,7 @@ function ProfileForm() {
 function WorkspaceForm() {
   const f = useForm(WORKSPACE)
   return (
-    <Panel id="h-workspace" title="Workspace" subtitle="Applies to everyone at Cohort. Changes take effect tomorrow.">
+    <Panel id="h-workspace" title="Workspace" subtitle="Applies to everyone at Avenor. Changes take effect tomorrow.">
       <form onSubmit={f.save}>
         <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
           <Field label="Company name" className="md:col-span-2">{(id) => <TextInput id={id} value={f.value.company} onChange={(e) => f.set('company', e.target.value)} required />}</Field>
@@ -228,7 +228,7 @@ export function SettingsPage() {
   const [section, setSection] = useState<Section>('profile')
   return (
     <>
-      <Topbar title="Settings" subtitle="Your account and the Cohort workspace" />
+      <Topbar title="Settings" subtitle="Your account and the Avenor workspace" />
       <PageBody>
         <div className="grid grid-cols-1 gap-5 md:gap-7 lg:grid-cols-[240px_minmax(0,1fr)] 2xl:grid-cols-[260px_minmax(0,960px)]">
           <nav aria-label="Settings sections" className="lg:sticky lg:top-6 lg:self-start">

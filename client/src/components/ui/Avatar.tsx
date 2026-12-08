@@ -11,8 +11,9 @@ const SIZES = {
   44: 'size-11 text-[15px]',
 } as const
 
-export function Avatar({ name, size = 28, className, style }: { name: string; size?: keyof typeof SIZES; className?: string; style?: CSSProperties }) {
+export function Avatar({ name, imageName = name, size = 28, className, style }: { name: string; imageName?: string; size?: keyof typeof SIZES; className?: string; style?: CSSProperties }) {
   const [bg, fg] = avatarTint(name)
+  const image = PROFILE_IMAGES[imageName.trim()]
   return (
     <span
       aria-hidden="true"
@@ -20,10 +21,10 @@ export function Avatar({ name, size = 28, className, style }: { name: string; si
       style={{ background: bg, color: fg, ...style }}
     >
       {initials(name)}
-      {PROFILE_IMAGES[name] && (
+      {image && (
         <img
-          key={PROFILE_IMAGES[name]}
-          src={PROFILE_IMAGES[name]}
+          key={image}
+          src={`${import.meta.env.BASE_URL}${image.replace(/^\//, '')}`}
           alt=""
           className="absolute inset-0 size-full rounded-full object-cover"
           onError={(event) => { event.currentTarget.style.display = 'none' }}

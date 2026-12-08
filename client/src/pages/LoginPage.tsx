@@ -1,3 +1,4 @@
+import { BrandMark } from '../components/ui/BrandMark'
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { ArrowLeft, Eye, EyeOff, KeyRound, Loader2, MailCheck, Moon, Sun } from 'lucide-react'
@@ -201,7 +202,7 @@ function MorningCard() {
 function BrandPanel() {
   return (
     <aside
-      aria-label="About Cohort"
+      aria-label="About Avenor"
       className="relative hidden flex-col overflow-hidden rounded-[24px] border border-line bg-tile p-12 lg:sticky lg:top-4 lg:flex lg:h-[calc(100dvh-2rem)] lg:min-h-[680px] [@media(max-height:820px)]:py-10"
     >
       <p className="m-0 text-[14px] text-muted">People operations for Berlin, Lagos and remote teams</p>
@@ -249,7 +250,7 @@ export function LoginPage() {
 
   useEffect(() => {
     const prev = document.title
-    document.title = 'Sign in · Cohort'
+    document.title = 'Sign in · Avenor'
     return () => {
       document.title = prev
     }
@@ -305,15 +306,9 @@ export function LoginPage() {
     <div className="min-h-dvh bg-surface tracking-normal lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-4 lg:p-4">
       <div className="flex min-h-dvh flex-col px-6 py-6 sm:px-10 lg:min-h-[calc(100dvh-2rem)] lg:px-12 lg:py-4">
         <header className="flex items-center justify-between">
-          <Link to="/login" className="flex items-center gap-3 text-ink hover:text-ink" aria-label="Cohort">
-            <span className="flex size-[38px] items-center justify-center rounded-[11px] bg-accent shadow-mark">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="text-white">
-                <circle cx="9" cy="10" r="4.2" />
-                <circle cx="15" cy="10" r="4.2" />
-                <path d="M6 18h12" />
-              </svg>
-            </span>
-            <span className="text-[22px] font-semibold tracking-[-0.035em]">Cohort</span>
+          <Link to="/login" className="flex items-center gap-3 text-ink hover:text-ink" aria-label="Avenor">
+            <BrandMark />
+            <span className="text-[22px] font-semibold tracking-[-0.035em]">Avenor</span>
           </Link>
           <IconButton ghost label={resolved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggle} className="size-10">
             {resolved === 'dark' ? <Sun size={19} strokeWidth={1.7} aria-hidden="true" /> : <Moon size={19} strokeWidth={1.7} aria-hidden="true" />}
@@ -324,7 +319,7 @@ export function LoginPage() {
           <div className="w-full max-w-[400px]">
             {view === 'signin' && (
               <>
-                <Heading title="Sign in to Cohort" body="See who's in today and what needs your attention" />
+                <Heading title="Sign in to Avenor" body="See who's in today and what needs your attention" />
 
                 <button
                   type="button"
@@ -407,7 +402,7 @@ export function LoginPage() {
                 </div>
 
                 <p className="mt-6 mb-0 text-center text-[14px] text-muted">
-                  New to Cohort? <a href="#">Request access</a>
+                  New to Avenor? <a href="#">Request access</a>
                 </p>
               </>
             )}
@@ -425,7 +420,7 @@ export function LoginPage() {
 
             {view === 'reset' && (
               <>
-                <Heading title="Reset your password" body="Enter the email you use for Cohort and we'll send you a link to choose a new password" />
+                <Heading title="Reset your password" body="Enter the email you use for Avenor and we'll send you a link to choose a new password" />
                 <form
                   noValidate
                   onSubmit={(e) =>
@@ -482,7 +477,7 @@ export function LoginPage() {
         </main>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted">
-          <span>© 2026 Cohort</span>
+          <span>© 2026 Avenor</span>
           <nav aria-label="Legal" className="flex gap-5">
             <a href="#" className="text-muted hover:text-ink">Privacy</a>
             <a href="#" className="text-muted hover:text-ink">Terms</a>

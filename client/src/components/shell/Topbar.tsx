@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { Bell, Mail, Menu, Moon, Sun } from 'lucide-react'
 import { IconButton } from '../ui/IconButton'
 import { IconLink } from '../ui/IconLink'
@@ -15,6 +15,7 @@ interface TopbarProps {
 }
 
 export function Topbar({ title, subtitle, actions }: TopbarProps) {
+  useEffect(() => { document.title = `${title} · Avenor` }, [title])
   const { unread } = useInbox()
   const { openNav } = useShell()
   const { resolved, toggle } = useTheme()

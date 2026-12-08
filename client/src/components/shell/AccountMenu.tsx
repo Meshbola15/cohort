@@ -84,7 +84,7 @@ export function AccountMenu() {
             <LogOut size={17} strokeWidth={1.7} aria-hidden="true" />
             Sign out
           </button>
-          <p className="m-0 px-3 pt-1 pb-2 text-[12px] text-muted">{PROFILE.role} · Cohort</p>
+          <p className="m-0 px-3 pt-1 pb-2 text-[12px] text-muted">{PROFILE.role} · Avenor</p>
         </div>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { BrandMark } from '../ui/BrandMark'
 import type { ReactNode } from 'react'
 import { Link, NavLink } from 'react-router'
 import {
@@ -13,18 +14,6 @@ import { Switch } from '../ui/Switch'
 import { cx } from '../../lib/cx'
 
 const ICON = { size: 20, strokeWidth: 1.7, 'aria-hidden': true } as const
-
-function BrandMark() {
-  return (
-    <div className="flex size-[38px] flex-none items-center justify-center rounded-[11px] bg-accent shadow-mark">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" className="text-white">
-        <circle cx="9" cy="10" r="4.2" />
-        <circle cx="15" cy="10" r="4.2" />
-        <path d="M6 18h12" />
-      </svg>
-    </div>
-  )
-}
 
 function SectionLabel({ children, action, rail }: { children: ReactNode; action?: ReactNode; rail?: boolean }) {
   if (rail) return <div aria-hidden="true" className="mx-3 mt-6 mb-4 h-px bg-line" />
@@ -95,9 +84,9 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onClose }: Sideb
   return (
     <div className={cx('flex h-full flex-col px-5 pb-9', rail && 'items-stretch')}>
       <div className={cx('flex h-[84px] flex-none items-center gap-3', rail ? 'justify-center' : 'px-1')}>
-        <Link to="/" aria-label="Cohort home" className="flex items-center gap-3 text-ink hover:text-ink">
+        <Link to="/" aria-label="Avenor home" className="flex items-center gap-3 text-ink hover:text-ink">
           <BrandMark />
-          {!rail && <span className="text-[22px] font-semibold tracking-[-0.035em]">Cohort</span>}
+          {!rail && <span className="text-[22px] font-semibold tracking-[-0.035em]">Avenor</span>}
         </Link>
         {onClose ? (
           <IconButton ghost label="Close navigation" className="ml-auto" onClick={onClose}>

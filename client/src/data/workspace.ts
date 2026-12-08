@@ -1,4 +1,4 @@
-// Cohort — mock data for the pages around the Employees screen.
+// Avenor — mock data for the pages around the Employees screen.
 // People ids refer to EMPLOYEES in data.ts. All companies and people are invented.
 // checks: open tasks per project = PROJECTS[].count in data.ts (10, 10, 6, 8) · unread messages = INBOX_UNREAD (5)
 
@@ -205,7 +205,7 @@ export const CONTACTS: Contact[] = [
   { id: 'c8', name: 'Lars Petersen', company: 'Independent', role: 'QA Engineer candidate', tag: 'Candidate', email: 'lars.p@mail.example', phone: '+45 55 50 18 22', city: 'Copenhagen', owner: 'ao', lastContact: 'Fri, 4 Dec', note: 'Interview Thu, 10 Dec at 14:00. Prefers remote.' },
   { id: 'c9', name: 'Mei Tanaka', company: 'Tessera Studio', role: 'Creative Director', tag: 'Partner', email: 'mei@tessera.example', phone: '+49 30 5550 8890', city: 'Berlin', owner: 'cj', lastContact: 'Wed, 2 Dec', note: 'Photography for the careers site. Shoot planned for January.' },
   { id: 'c10', name: 'Kwame Asante', company: 'Pellam Logistics', role: 'IT Manager', tag: 'Client', email: 'k.asante@pellam.example', phone: '+234 1 555 0178', city: 'Lagos', owner: 'cn', lastContact: 'Thu, 26 Nov', note: 'Owns the device rollout for Harbor App. Needs MDM instructions.' },
-  { id: 'c11', name: 'Viktor Hale', company: 'Cohort Board', role: 'Board Chair', tag: 'Partner', email: 'viktor.hale@board.example', phone: '+43 1 5550 2201', city: 'Vienna', owner: 'pn', lastContact: 'Mon, 23 Nov', note: 'Quarterly board pack due Fri, 18 Dec.' },
+  { id: 'c11', name: 'Viktor Hale', company: 'Avenor Board', role: 'Board Chair', tag: 'Partner', email: 'viktor.hale@board.example', phone: '+43 1 5550 2201', city: 'Vienna', owner: 'pn', lastContact: 'Mon, 23 Nov', note: 'Quarterly board pack due Fri, 18 Dec.' },
   { id: 'c12', name: 'Omar Haddad', company: 'Nimbus Workspace', role: 'Office Manager', tag: 'Vendor', email: 'omar@nimbus.example', phone: '+49 30 5550 6612', city: 'Berlin', owner: 'lb', lastContact: 'Fri, 20 Nov', note: 'Desk booking and the Berlin office lease. Renewal talks in February.' },
 ]
 
@@ -298,14 +298,14 @@ export const HELP_FAQS = [
 
 export const PROFILE = {
   name: 'Lena Fischer',
-  email: 'lena.fischer@cohort.example',
+  email: 'lena.fischer@avenor.example',
   role: 'People Lead',
   office: 'Berlin',
   timezone: 'Europe/Berlin',
 }
 
 export const WORKSPACE = {
-  company: 'Cohort',
+  company: 'Avenor',
   workStarts: '09:00',
   onTimeCutoff: '09:05',
   target: 90,

@@ -21,7 +21,7 @@ export function HelpPage() {
 
   return (
     <>
-      <Topbar title="Help center" subtitle="Guides and answers for Cohort" />
+      <Topbar title="Help center" subtitle="Guides and answers for Avenor" />
       <PageBody>
         <section aria-labelledby="h-help" className="rounded-card border border-line bg-surface px-5 py-8 text-center sm:px-8 md:py-12">
           <h2 id="h-help" className="m-0 text-[24px] leading-[30px] font-semibold tracking-[-0.03em] md:text-[28px] md:leading-[34px]">How can we help?</h2>

@@ -49,7 +49,7 @@ export function ContactsPage() {
     <>
       <Topbar
         title="Contacts"
-        subtitle={`${CONTACTS.length} people outside Cohort`}
+        subtitle={`${CONTACTS.length} people outside Avenor`}
         actions={<Button variant="primary" icon={<Plus size={18} strokeWidth={2} aria-hidden="true" />}>Add contact</Button>}
       />
       <PageBody>
@@ -150,7 +150,7 @@ export function ContactsPage() {
                     ['Email', <a key="e" href={`mailto:${c.email}`} className="truncate">{c.email}</a>],
                     ['Phone', c.phone],
                     ['City', c.city],
-                    ['Owner at Cohort', employeeById(c.owner).name],
+                    ['Owner at Avenor', employeeById(c.owner).name],
                     ['Last contact', c.lastContact],
                   ].map(([k, v]) => (
                     <div key={k as string} className="flex min-h-[44px] items-center justify-between gap-4 border-b border-line-row text-[13.5px] last:border-b-0">

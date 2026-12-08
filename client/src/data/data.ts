@@ -1,4 +1,4 @@
-// Cohort — mock data for the employees dashboard.
+// Avenor — mock data for the employees dashboard.
 // Every figure on the page comes from here or is computed from it. The numbers are
 // internally consistent (see the "checks" notes); keep them that way if you edit them.
 
