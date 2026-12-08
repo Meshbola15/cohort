@@ -209,7 +209,7 @@ export function DashboardPage() {
                   <Avatar name={m.from} size={34} />
                   <span className="min-w-0">
                     <span className={cx('flex items-center gap-2 truncate text-[14px]', m.unread && 'font-medium')}>
-                      {m.unread && <Dot color="var(--color-accent)" />}
+                      {m.unread && <Dot color="var(--color-accent-mark)" />}
                       <span className="truncate">{m.from}</span>
                     </span>
                     <span className="mt-0.5 block truncate text-[12.5px] text-muted">{m.subject}</span>

@@ -58,7 +58,7 @@ function NavItem({ to, icon, label, trailing, rail, end }: NavItemProps) {
           rail ? 'justify-center px-0' : 'px-3',
           isActive
             ? 'bg-accent-tint font-medium text-ink hover:text-ink [&>svg]:text-accent-fg ' +
-                "before:absolute before:top-[7px] before:bottom-[7px] before:-left-5 before:w-[3px] before:rounded-r-[3px] before:bg-accent before:content-['']"
+                "before:absolute before:top-[7px] before:bottom-[7px] before:-left-5 before:w-[3px] before:rounded-r-[3px] before:bg-accent-mark before:content-['']"
             : 'text-ink-2 hover:bg-tile hover:text-ink [&>svg]:text-faint',
         )
       }
@@ -85,7 +85,7 @@ export function Sidebar({ collapsed = false, onToggleCollapsed, onClose }: Sideb
 
   const badge = (n: number) =>
     rail ? (
-      <span aria-label={`${n} unread`} className="absolute top-2 right-2 size-2 rounded-full bg-accent" />
+      <span aria-label={`${n} unread`} className="absolute top-2 right-2 size-2 rounded-full bg-accent-mark" />
     ) : (
       <span aria-label={`${n} unread`} className="ml-auto inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-[6px] bg-accent px-1.5 text-[12px] font-semibold text-white">
         {n}

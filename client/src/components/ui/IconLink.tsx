@@ -10,7 +10,7 @@ export function IconLink({ to, label, unread, children }: { to: string; label: s
       className="relative inline-flex size-10 flex-none items-center justify-center rounded-control border border-line-control bg-surface text-ink-2 transition-colors duration-150 hover:bg-page hover:text-ink-2"
     >
       {children}
-      {unread && <span className="absolute top-[9px] right-[9px] size-[7px] rounded-full border-[1.5px] border-surface bg-accent" />}
+      {unread && <span className="absolute top-[9px] right-[9px] size-[7px] rounded-full border-[1.5px] border-surface bg-accent-mark" />}
     </Link>
   )
 }

@@ -20,7 +20,7 @@ import { cx } from '../lib/cx'
 const COLUMNS: TaskStatus[] = ['todo', 'doing', 'review', 'done']
 const COLUMN_DOT: Record<TaskStatus, string> = {
   todo: 'var(--color-faint)',
-  doing: 'var(--color-accent)',
+  doing: 'var(--color-accent-mark)',
   review: 'var(--color-warn-dot)',
   done: 'var(--color-ok-dot)',
 }

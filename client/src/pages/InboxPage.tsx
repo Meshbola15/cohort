@@ -104,7 +104,7 @@ export function InboxPage() {
                       <Avatar name={m.from} size={34} />
                       <span className="min-w-0">
                         <span className="flex items-center gap-2">
-                          {m.unread && <Dot color="var(--color-accent)" />}
+                          {m.unread && <Dot color="var(--color-accent-mark)" />}
                           <span className={cx('min-w-0 flex-1 truncate text-[14px]', m.unread && 'font-semibold')}>{m.from}</span>
                           {m.starred && <Star size={13} aria-label="Starred" className="flex-none fill-warn-dot text-warn-dot" />}
                           <span className="flex-none text-[12.5px] text-muted tabular-nums">{m.time}</span>

@@ -1,15 +1,15 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { ArrowLeft, Eye, EyeOff, KeyRound, Loader2, MailCheck, Moon, Sun } from 'lucide-react'
-import { DEPARTMENTS, EMPLOYEES, LATE_TODAY_IDS, TODAY } from '../data/data'
+import { COMPANY, DEPARTMENTS, EMPLOYEES, LATE_TODAY_IDS, TODAY } from '../data/data'
 import { PROFILE } from '../data/workspace'
 import { useAuth } from '../app/AuthContext'
 import { useTheme } from '../app/ThemeContext'
 import { Avatar } from '../components/ui/Avatar'
-import { Chip, Dot } from '../components/ui/Chip'
+import { Chip } from '../components/ui/Chip'
 import { IconButton } from '../components/ui/IconButton'
-import { ATTENDANCE } from '../lib/stats'
-import { deptById, employeeById, pct } from '../lib/format'
+import { ATTENDANCE, toMin } from '../lib/stats'
+import { employeeById, pct } from '../lib/format'
 import { cx } from '../lib/cx'
 
 const DEMO_PASSWORD = 'cohort-demo'
@@ -23,7 +23,7 @@ type View = 'signin' | 'sso' | 'reset' | 'reset-sent'
 /* ------------------------------------------------------------------ */
 
 const inputClass =
-  'h-11 w-full min-w-0 rounded-control border border-line-control bg-surface px-3.5 text-[15px] text-ink shadow-control outline-none transition-[border-color,box-shadow] duration-150 ' +
+  'h-11 w-full min-w-0 rounded-control border border-line-control bg-surface px-4 text-[15px] text-ink shadow-control outline-none transition-[border-color,box-shadow] duration-150 ' +
   'placeholder:text-placeholder focus:border-accent focus:shadow-[0_0_0_3px_var(--color-accent-focus)] focus-visible:outline-none ' +
   'aria-[invalid=true]:border-bad-fg aria-[invalid=true]:focus:shadow-[0_0_0_3px_var(--color-bad-bg)]'
 
@@ -88,129 +88,137 @@ function BackLink({ onClick }: { onClick: () => void }) {
 function Heading({ title, body }: { title: string; body: ReactNode }) {
   return (
     <>
-      <h1 className="m-0 text-[28px] leading-[34px] font-semibold tracking-[-0.035em]">{title}</h1>
+      <h1 className="m-0 text-[28px] leading-[36px] font-medium tracking-[-0.03em]">{title}</h1>
       <p className="mt-2 mb-0 text-[15px] leading-[22px] text-muted">{body}</p>
     </>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* Brand panel: a static preview of the product, built from real data */
+/* Brand panel: this morning's check-ins on a time axis               */
 /* ------------------------------------------------------------------ */
 
-function PreviewAttendance() {
-  const { onTime, late, notIn, checkedIn, expected } = ATTENDANCE
-  return (
-    <div className="w-[300px] rounded-[18px] border border-line bg-surface p-5 text-ink shadow-menu">
-      <div className="flex items-center justify-between">
-        <span className="text-[13px] text-muted">Checked in</span>
-        <Chip variant="ok"><Dot color="var(--color-ok-dot)" />Live</Chip>
-      </div>
-      <div className="mt-1 text-[44px] leading-none tracking-[-0.05em] tabular-nums">{pct(checkedIn, expected)}%</div>
-      <div className="mt-2 text-[13.5px]">{checkedIn} of {expected} people expected</div>
-      <div className="mt-4 flex h-2 gap-[3px]">
-        <span className="rounded-[4px] bg-sky" style={{ flex: `${onTime} 1 0` }} />
-        <span className="min-w-2 rounded-[4px] bg-bad-bar" style={{ flex: `${late} 1 0` }} />
-        <span className="min-w-2 rounded-[4px] bg-gap" style={{ flex: `${notIn} 1 0` }} />
-      </div>
-      <div className="mt-4 grid grid-cols-3 gap-2 text-[12.5px] text-muted">
-        <span>On time<b className="block text-[15px] font-medium text-ink tabular-nums">{onTime}</b></span>
-        <span>Late<b className="block text-[15px] font-medium text-bad-fg tabular-nums">{late}</b></span>
-        <span>Not in<b className="block text-[15px] font-medium text-ink tabular-nums">{notIn}</b></span>
-      </div>
-    </div>
-  )
-}
+const AXIS_START = 8 * 60
+const AXIS_END = 10 * 60
+const CUTOFF = toMin(TODAY.onTimeCutoff) // 09:05
+const NOW = toMin(TODAY.asOf) // 09:42
+const x = (min: number) => `${((min - AXIS_START) / (AXIS_END - AXIS_START)) * 100}%`
 
-function PreviewLate() {
+// On-time check-ins stack in 5-minute columns; late ones are shown as people.
+const onTime = EMPLOYEES.filter((e) => e.today === 'on' && e.at)
+const bins = new Map<number, number>()
+for (const e of onTime) {
+  const b = Math.floor(toMin(e.at as string) / 5) * 5
+  bins.set(b, (bins.get(b) ?? 0) + 1)
+}
+const lateToday = LATE_TODAY_IDS.map(employeeById)
+const missing = EMPLOYEES.find((e) => e.today === 'out')
+
+function MorningCard() {
+  const { checkedIn, expected, late, notIn, onTime: onTimeCount } = ATTENDANCE
   return (
-    <div className="w-[300px] overflow-hidden rounded-[18px] border border-line bg-surface text-ink shadow-menu">
-      <div className="flex items-center justify-between border-b border-line bg-inset px-4 py-3 text-[13.5px]">
-        <span className="font-medium">Late today</span>
-        <span className="text-accent-fg">See all {ATTENDANCE.late}</span>
-      </div>
-      {LATE_TODAY_IDS.map(employeeById).map((p) => (
-        <div key={p.id} className="grid grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-3 border-b border-line-row px-4 py-3 last:border-b-0">
-          <Avatar name={p.name} size={32} />
-          <span className="min-w-0">
-            <span className="block truncate text-[13.5px]">{p.name}</span>
-            <span className="block truncate text-[12px] text-muted">{deptById(p.dept).name}</span>
-          </span>
-          <span className="text-right tabular-nums">
-            <span className="block text-[13.5px]">{p.at}</span>
-            <span className="block text-[12px] text-bad-fg">{p.lateBy} min late</span>
-          </span>
+    <figure className="m-0 w-[480px] max-w-full rounded-[16px] border border-line bg-surface text-ink shadow-menu">
+      <figcaption className="sr-only">
+        This morning: {checkedIn} of {expected} people checked in by {TODAY.asOf}. {onTimeCount} on time before the {TODAY.onTimeCutoff} cutoff, {late} late, {notIn} not in yet.
+      </figcaption>
+      <div aria-hidden="true">
+        <div className="flex items-baseline justify-between gap-4 px-6 pt-6">
+          <span className="text-[15px] font-medium">This morning</span>
+          <span className="text-[13px] text-muted tabular-nums">{TODAY.shortDate} · as of {TODAY.asOf}</span>
         </div>
-      ))}
-    </div>
-  )
-}
 
-function PreviewPunctuality() {
-  const ops = DEPARTMENTS.find((d) => d.id === 'ops') ?? DEPARTMENTS[0]
-  const under = ops.punctuality.filter((r) => r < TODAY.punctualityTarget).length
-  return (
-    <div className="w-[236px] rounded-[18px] border border-line bg-surface p-4 text-ink shadow-menu">
-      <div className="flex items-center gap-2 text-[13.5px]">
-        <Dot color={ops.color} />
-        <span className="flex-1">{ops.name}</span>
-        <Chip variant="bad">{under} days under</Chip>
+        <div className="mt-4 flex items-end justify-between gap-6 px-6">
+          <div>
+            <div className="text-[44px] leading-none tracking-[-0.05em] tabular-nums">{pct(checkedIn, expected)}%</div>
+            <div className="mt-2 text-[13px] text-muted">checked in</div>
+          </div>
+          <dl className="m-0 flex gap-6 text-[13px] text-muted">
+            <div><dt>On time</dt><dd className="m-0 mt-1 text-[16px] text-ink tabular-nums">{onTimeCount}</dd></div>
+            <div><dt>Late</dt><dd className="m-0 mt-1 text-[16px] text-bad-fg tabular-nums">{late}</dd></div>
+            <div><dt>Not in</dt><dd className="m-0 mt-1 text-[16px] text-ink tabular-nums">{notIn}</dd></div>
+          </dl>
+        </div>
+
+        {/* Time axis 08:00–10:00 */}
+        <div className="mt-6 px-6">
+          <div className="relative h-[128px] border-b border-line">
+            {/* After the cutoff the morning turns late */}
+            <span className="absolute inset-y-0 border-l border-dashed border-bad-bar" style={{ left: x(CUTOFF) }} />
+            <span className="absolute top-0 ml-2 text-[12px] whitespace-nowrap text-bad-fg tabular-nums" style={{ left: x(CUTOFF) }}>
+              {TODAY.onTimeCutoff} cutoff
+            </span>
+            <span className="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-accent-mark" style={{ left: x(NOW) }} />
+            <span className="absolute top-0 ml-2 text-[12px] whitespace-nowrap text-accent-fg tabular-nums" style={{ left: x(NOW) }}>
+              Now
+            </span>
+
+            {[...bins].map(([bin, n]) =>
+              Array.from({ length: n }, (_, k) => (
+                <span
+                  key={`${bin}-${k}`}
+                  className="absolute size-2.5 -translate-x-1/2 rounded-full bg-sky"
+                  style={{ left: x(bin + 2.5), bottom: 6 + k * 14 }}
+                />
+              )),
+            )}
+            {lateToday.map((p) => (
+              <Avatar
+                key={p.id}
+                name={p.name}
+                size={28}
+                className="absolute! bottom-1.5 -translate-x-1/2 ring-2 ring-bad-bar"
+                style={{ left: x(toMin(p.at as string)) }}
+              />
+            ))}
+          </div>
+          <div className="relative mt-2 h-4 text-[12px] text-muted tabular-nums">
+            {['08:00', '08:30', '09:00', '09:30', '10:00'].map((t, i, all) => (
+              <span
+                key={t}
+                className={cx('absolute', i === 0 ? '' : i === all.length - 1 ? '-translate-x-full' : '-translate-x-1/2')}
+                style={{ left: x(toMin(t)) }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {missing && (
+          <div className="mt-6 flex items-center gap-3 border-t border-line-row px-6 py-4">
+            <Avatar name={missing.name} size={28} />
+            <span className="min-w-0 flex-1 truncate text-[13px] text-ink-2">
+              {missing.name} and {notIn - 1} others not in yet
+            </span>
+            <Chip variant="outline">No check-in</Chip>
+          </div>
+        )}
       </div>
-      <div className="mt-3.5 flex gap-1">
-        {ops.punctuality.map((r, i) => (
-          <span
-            key={i}
-            className={cx('h-7 flex-1 rounded-[6px]', r < TODAY.punctualityTarget ? 'bg-bad-bg' : i === ops.punctuality.length - 1 ? 'bg-accent-today' : 'bg-accent-soft')}
-          />
-        ))}
-      </div>
-      <div className="mt-2 flex justify-between text-[11.5px] text-muted">
-        <span>Last 10 days</span>
-        <span>Today</span>
-      </div>
-    </div>
+    </figure>
   )
 }
 
 function BrandPanel() {
-  const faces = EMPLOYEES.slice(7, 12).map((e) => e.name)
   return (
-    <aside aria-label="About Cohort" className="relative hidden flex-col overflow-hidden rounded-[28px] bg-accent p-10 text-white lg:sticky lg:top-4 lg:flex lg:h-[calc(100dvh-2rem)] lg:min-h-[640px] xl:p-14 [@media(max-height:820px)]:py-9">
-      <p className="m-0 text-[14px] text-white/75">People operations for teams in Berlin, Lagos and remote.</p>
-      <h2 className="mt-4 mb-0 max-w-[520px] text-[34px] leading-[40px] font-medium tracking-[-0.04em] xl:text-[44px] xl:leading-[50px] [@media(max-height:820px)]:text-[34px] [@media(max-height:820px)]:leading-[40px]">
-        Know who's in before the morning stand-up.
+    <aside
+      aria-label="About Cohort"
+      className="relative hidden flex-col overflow-hidden rounded-[24px] border border-line bg-tile p-12 lg:sticky lg:top-4 lg:flex lg:h-[calc(100dvh-2rem)] lg:min-h-[680px] [@media(max-height:820px)]:py-10"
+    >
+      <p className="m-0 text-[14px] text-muted">People operations for Berlin, Lagos and remote teams</p>
+      <h2 className="mt-4 mb-0 max-w-[520px] text-[36px] leading-[44px] font-medium tracking-[-0.04em] text-ink xl:text-[44px] xl:leading-[52px] [@media(max-height:820px)]:text-[36px] [@media(max-height:820px)]:leading-[44px]">
+        Know who's in before the morning stand-up
       </h2>
-      <p className="mt-4 mb-0 max-w-[460px] text-[15.5px] leading-[24px] text-white/80">
-        Attendance, punctuality, contracts and payroll in one calm place, so you can spend the morning on people, not spreadsheets.
+      <p className="mt-4 mb-0 max-w-[440px] text-[16px] leading-[24px] text-ink-2 [@media(max-height:820px)]:hidden">
+        Check-ins, punctuality, contracts and payroll in one place, so the first hour goes to people, not spreadsheets
       </p>
 
-      {/* Decorative product preview; the summary above carries the meaning for screen readers. */}
-      <div aria-hidden="true" className="relative my-6 flex min-h-[280px] flex-1 items-center justify-center">
-        <div className="relative h-[400px] w-[580px] flex-none scale-[0.74] xl:scale-90 2xl:scale-100 [@media(max-height:820px)]:scale-[0.68]">
-          <div className="absolute top-8 left-0 -rotate-2">
-            <PreviewAttendance />
-          </div>
-          <div className="absolute top-0 right-0 rotate-2">
-            <PreviewPunctuality />
-          </div>
-          <div className="absolute right-6 bottom-0">
-            <PreviewLate />
-          </div>
-        </div>
+      <div className="flex min-h-0 flex-1 items-center justify-center py-8">
+        <MorningCard />
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/20 pt-6">
-        <div className="flex items-center">
-          {faces.map((n) => (
-            <Avatar key={n} name={n} size={32} className="-ml-2 ring-2 ring-accent first:ml-0" />
-          ))}
-        </div>
-        <dl className="m-0 flex flex-wrap gap-x-8 gap-y-2 text-[13px] text-white/75">
-          <div><dt className="sr-only">People</dt><dd className="m-0"><b className="text-[18px] font-medium text-white tabular-nums">218</b> people</dd></div>
-          <div><dt className="sr-only">Teams</dt><dd className="m-0"><b className="text-[18px] font-medium text-white tabular-nums">6</b> teams</dd></div>
-          <div><dt className="sr-only">Offices</dt><dd className="m-0"><b className="text-[18px] font-medium text-white tabular-nums">2</b> offices and remote</dd></div>
-        </dl>
-      </div>
+      <p className="m-0 border-t border-line pt-6 text-[13px] text-muted tabular-nums">
+        {COMPANY.headcount} people · {DEPARTMENTS.length} teams · offices in Berlin and Lagos
+      </p>
     </aside>
   )
 }
@@ -250,8 +258,8 @@ export function LoginPage() {
   if (signedIn) return <Navigate to={from} replace />
 
   // Errors appear after the first submit, then update as the person types.
-  const emailError = !submitted ? undefined : !email.trim() ? 'Enter your work email.' : !EMAIL_RE.test(email.trim()) ? "That doesn't look like an email address." : undefined
-  const passwordError = !submitted || view !== 'signin' ? undefined : !password ? 'Enter your password.' : password.length < 8 ? 'Passwords are at least 8 characters.' : undefined
+  const emailError = !submitted ? undefined : !email.trim() ? 'Enter your work email' : !EMAIL_RE.test(email.trim()) ? "That doesn't look like an email address" : undefined
+  const passwordError = !submitted || view !== 'signin' ? undefined : !password ? 'Enter your password' : password.length < 8 ? 'Passwords are at least 8 characters' : undefined
 
   const go = (v: View) => {
     setView(v)
@@ -294,7 +302,7 @@ export function LoginPage() {
   const onPasswordKey = (e: KeyboardEvent<HTMLInputElement>) => setCapsLock(e.getModifierState('CapsLock'))
 
   return (
-    <div className="min-h-dvh bg-surface lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-4 lg:p-4">
+    <div className="min-h-dvh bg-surface tracking-normal lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:gap-4 lg:p-4">
       <div className="flex min-h-dvh flex-col px-6 py-6 sm:px-10 lg:min-h-[calc(100dvh-2rem)] lg:px-12 lg:py-4">
         <header className="flex items-center justify-between">
           <Link to="/login" className="flex items-center gap-3 text-ink hover:text-ink" aria-label="Cohort">
@@ -312,16 +320,16 @@ export function LoginPage() {
           </IconButton>
         </header>
 
-        <main className="flex flex-1 items-center justify-center py-8">
+        <main className="flex flex-1 items-center justify-center py-12">
           <div className="w-full max-w-[400px]">
             {view === 'signin' && (
               <>
-                <Heading title="Welcome back" body="Sign in to see who's in today and what needs your attention." />
+                <Heading title="Sign in to Cohort" body="See who's in today and what needs your attention" />
 
                 <button
                   type="button"
                   onClick={() => go('sso')}
-                  className="mt-7 inline-flex h-11 w-full items-center justify-center gap-2.5 rounded-control border border-line-control bg-surface text-[15px] text-ink shadow-control transition-colors duration-150 hover:bg-page [&>svg]:text-muted"
+                  className="mt-8 inline-flex h-11 w-full items-center justify-center gap-2 rounded-control border border-line-control bg-surface text-[15px] text-ink shadow-control transition-colors duration-150 hover:bg-page [&>svg]:text-muted"
                 >
                   <KeyRound size={18} strokeWidth={1.7} aria-hidden="true" />
                   Continue with single sign-on
@@ -370,11 +378,11 @@ export function LoginPage() {
                     </div>
                     <FieldError id={pwId + '-err'}>{passwordError}</FieldError>
                     {capsLock && (
-                      <p id={pwId + '-caps'} className="m-0 mt-1.5 text-[13px] text-muted">Caps Lock is on.</p>
+                      <p id={pwId + '-caps'} className="m-0 mt-1.5 text-[13px] text-muted">Caps Lock is on</p>
                     )}
                   </div>
 
-                  <label className="flex w-fit cursor-pointer items-center gap-2.5 text-[14px] text-ink-2">
+                  <label className="flex w-fit cursor-pointer items-center gap-2 text-[14px] text-ink-2">
                     <input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} className="size-4 cursor-pointer accent-accent" />
                     Keep me signed in for 30 days
                   </label>
@@ -382,17 +390,17 @@ export function LoginPage() {
                   <SubmitButton busy={busy} busyLabel="Signing in…">Sign in</SubmitButton>
                 </form>
 
-                <div className="mt-6 flex items-center gap-3 rounded-inset border border-line bg-inset p-3.5">
+                <div className="mt-6 flex items-center gap-3 rounded-inset border border-line bg-inset p-4">
                   <Avatar name={PROFILE.name} size={36} />
                   <div className="min-w-0 flex-1">
                     <p className="m-0 text-[14px] font-medium">Exploring the demo?</p>
-                    <p className="m-0 truncate text-[13px] text-muted">One click, no account needed.</p>
+                    <p className="m-0 truncate text-[13px] text-muted">One click, no account needed</p>
                   </div>
                   <button
                     type="button"
                     onClick={signInDemo}
                     disabled={busy}
-                    className="inline-flex h-9 flex-none items-center rounded-control-sm border border-line-control bg-surface px-3.5 text-[13.5px] font-medium text-ink shadow-control transition-colors duration-150 hover:bg-page disabled:cursor-progress"
+                    className="inline-flex h-9 flex-none items-center rounded-control-sm border border-line-control bg-surface px-4 text-[13.5px] font-medium text-ink shadow-control transition-colors duration-150 hover:bg-page disabled:cursor-progress"
                   >
                     Use demo
                   </button>
@@ -406,7 +414,7 @@ export function LoginPage() {
 
             {view === 'sso' && (
               <>
-                <Heading title="Sign in with SSO" body="Enter your work email and we'll send you to your company's sign-in page." />
+                <Heading title="Sign in with SSO" body="Enter your work email and we'll send you to your company's sign-in page" />
                 <form noValidate onSubmit={(e) => submitEmailOnly(e, () => void finishSignIn(email))} className="mt-8 flex flex-col gap-5">
                   <EmailField inputRef={emailRef} value={email} onChange={setEmail} error={emailError} autoFocus />
                   <SubmitButton busy={busy} busyLabel="Redirecting…">Continue</SubmitButton>
@@ -417,7 +425,7 @@ export function LoginPage() {
 
             {view === 'reset' && (
               <>
-                <Heading title="Reset your password" body="Enter the email you use for Cohort and we'll send you a link to choose a new password." />
+                <Heading title="Reset your password" body="Enter the email you use for Cohort and we'll send you a link to choose a new password" />
                 <form
                   noValidate
                   onSubmit={(e) =>

@@ -7,7 +7,7 @@ export function ProgressBar({ value, className, label }: { value: number; classN
       className={cx('block h-1.5 overflow-hidden rounded-[3px] bg-track', className)}
       {...(label ? { role: 'progressbar', 'aria-label': label, 'aria-valuenow': v, 'aria-valuemin': 0, 'aria-valuemax': 100 } : { 'aria-hidden': true })}
     >
-      <span className="block h-full rounded-[3px] bg-accent" style={{ width: `${v}%` }} />
+      <span className="block h-full rounded-[3px] bg-accent-mark" style={{ width: `${v}%` }} />
     </span>
   )
 }

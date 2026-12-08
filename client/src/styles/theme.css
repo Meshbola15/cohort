@@ -29,16 +29,17 @@
   --color-faint: #8A93A6;         /* icons only, never text */
 
   /* ---------- Accent (actions, selection, "now") ---------- */
-  --color-accent: #307FF2;
-  --color-accent-hover: #1F6BDB;
+  --color-accent: #2C6FD9;         /* fills with white text: 4.8:1 */
+  --color-accent-hover: #2462C4;
+  --color-accent-mark: #307FF2;    /* brand blue for marks without text: dots, bars, lines */
   --color-accent-tint: #F1F7FE;   /* active nav, selected row, today column */
   --color-accent-soft: #EDF3FD;   /* on-target heat cells */
   --color-accent-today: #DCE7FB;  /* on-target heat cells inside today column */
   --color-accent-ring: #CFE0FC;   /* selected department row ring, filter chip border */
   --color-accent-focus: #EAF2FE;  /* search focus halo */
   --color-accent-ink: #1D5FC4;    /* text on accent tint */
-  --color-accent-fg: #307FF2;     /* accent used as text or icon colour (links, "Today") */
-  --color-accent-fg-hover: #1F6BDB;
+  --color-accent-fg: #2C6FD9;     /* accent used as text or icon colour (links, "Today"): 4.8:1 */
+  --color-accent-fg-hover: #1F56AD;
   --color-sky: #99BDF8;           /* "on time" bar segment */
 
   /* ---------- Status ---------- */
@@ -86,7 +87,7 @@
   /* ---------- Shadows ---------- */
   --shadow-control: 0 1px 2px rgba(16, 24, 40, 0.04);
   --shadow-seg: 0 1px 2px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(16, 24, 40, 0.03);
-  --shadow-mark: 0 4px 12px rgba(48, 127, 242, 0.28);
+  --shadow-mark: none;             /* flat mark, no coloured shadow */
   --shadow-menu: 0 12px 32px rgba(16, 24, 40, 0.12);   /* popovers, floating preview cards */
 
   /* ---------- Breakpoints used by the layout ---------- */
@@ -135,6 +136,7 @@
 
   --color-accent: #2C6FD9;          /* fills: white text 4.8:1 */
   --color-accent-hover: #3477DE;
+  --color-accent-mark: #3A86F5;
   --color-accent-fg: #6FA8F9;       /* text on dark surfaces: 6.9:1 */
   --color-accent-fg-hover: #9CC2FB;
   --color-accent-tint: #172338;
@@ -177,7 +179,6 @@
 
   --shadow-control: 0 1px 2px rgba(0, 0, 0, 0.35);
   --shadow-seg: 0 1px 2px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --shadow-mark: 0 4px 12px rgba(44, 111, 217, 0.35);
   --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.5);
 }
 

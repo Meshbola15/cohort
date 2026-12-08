@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { avatarTint, initials } from '../../lib/format'
 import { cx } from '../../lib/cx'
 import { PROFILE_IMAGES } from '../../data/profileImages'
@@ -10,13 +11,13 @@ const SIZES = {
   44: 'size-11 text-[15px]',
 } as const
 
-export function Avatar({ name, size = 28, className }: { name: string; size?: keyof typeof SIZES; className?: string }) {
+export function Avatar({ name, size = 28, className, style }: { name: string; size?: keyof typeof SIZES; className?: string; style?: CSSProperties }) {
   const [bg, fg] = avatarTint(name)
   return (
     <span
       aria-hidden="true"
       className={cx('relative inline-flex flex-none items-center justify-center rounded-full font-semibold tracking-normal', SIZES[size], className)}
-      style={{ background: bg, color: fg }}
+      style={{ background: bg, color: fg, ...style }}
     >
       {initials(name)}
       {PROFILE_IMAGES[name] && (

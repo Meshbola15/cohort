@@ -25,7 +25,7 @@ export function IconButton({ label, children, ghost, unread, className, type = '
     >
       {children}
       {unread && (
-        <span className="absolute top-[9px] right-[9px] size-[7px] rounded-full border-[1.5px] border-surface bg-accent" />
+        <span className="absolute top-[9px] right-[9px] size-[7px] rounded-full border-[1.5px] border-surface bg-accent-mark" />
       )}
     </button>
   )

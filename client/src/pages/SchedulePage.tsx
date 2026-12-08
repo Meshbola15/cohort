@@ -115,8 +115,8 @@ function WeekGrid({ selected, onSelect }: { selected: string; onSelect: (id: str
                 )
               })}
               {i === TODAY_INDEX && (
-                <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-accent" style={{ top: y(NOW_MINUTES) }}>
-                  <span className="absolute -top-[3px] -left-1 size-2 rounded-full bg-accent" />
+                <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 z-10 h-0.5 bg-accent-mark" style={{ top: y(NOW_MINUTES) }}>
+                  <span className="absolute -top-[3px] -left-1 size-2 rounded-full bg-accent-mark" />
                 </span>
               )}
             </div>
